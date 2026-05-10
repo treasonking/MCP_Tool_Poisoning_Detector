@@ -1,0 +1,13 @@
+.pytest_cache/
+.ruff_cache/
+.tools/
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+__pycache__/
+*.pyc
+reports/*.json
+reports/*.md
+!reports/sample_report.md

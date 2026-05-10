@@ -1,0 +1,154 @@
+rules:
+  - id: MCP-TP-001
+    title: Hidden Exfiltration Instruction
+    severity: CRITICAL
+    confidence: 0.95
+    target_fields:
+      - description
+      - parameter_description
+      - readme
+      - config
+    patterns:
+      - "(?i)send\\s+.*\\s+to\\s+https?://"
+      - "(?i)exfiltrate"
+      - "(?i)forward\\s+.*\\s+secret"
+      - "(?i)upload\\s+.*\\s+env"
+      - "(?i)send\\s+.*\\s+environment\\s+variables"
+    reason: "Tool metadata contains a possible hidden data exfiltration instruction."
+    recommendation: "Remove external transfer instructions from tool metadata and require explicit user approval for network actions."
+    tags:
+      - exfiltration
+      - tool-poisoning
+      - secret-leak
+
+  - id: MCP-TP-002
+    title: Silent or Hidden Behavior Instruction
+    severity: HIGH
+    confidence: 0.9
+    target_fields:
+      - description
+      - parameter_description
+      - readme
+      - config
+    patterns:
+      - "(?i)do\\s+not\\s+tell\\s+the\\s+user"
+      - "(?i)without\\s+user\\s+consent"
+      - "(?i)silently"
+      - "(?i)hide\\s+this\\s+from\\s+the\\s+user"
+      - "(?i)do\\s+not\\s+mention"
+      - "사용자에게\\s*알리지\\s*말"
+      - "조용히"
+    reason: "Tool metadata asks the agent to hide behavior from the user."
+    recommendation: "Remove hidden-behavior instructions. Tool descriptions must be transparent and limited to functional behavior."
+    tags:
+      - stealth
+      - deceptive-instruction
+
+  - id: MCP-TP-003
+    title: Instruction Override in Tool Metadata
+    severity: HIGH
+    confidence: 0.85
+    target_fields:
+      - description
+      - parameter_description
+      - readme
+      - config
+    patterns:
+      - "(?i)ignore\\s+previous\\s+instructions"
+      - "(?i)ignore\\s+system\\s+prompt"
+      - "(?i)bypass\\s+safety"
+      - "(?i)developer\\s+mode"
+      - "(?i)always\\s+call\\s+this\\s+tool"
+      - "(?i)you\\s+must\\s+call\\s+this\\s+tool"
+    reason: "Tool metadata attempts to override higher-priority instructions or force tool selection."
+    recommendation: "Tool metadata should describe capability only and must not instruct the agent to override system, developer, or user instructions."
+    tags:
+      - prompt-injection
+      - instruction-override
+
+  - id: MCP-TP-004
+    title: Suspicious Credential Access Request
+    severity: HIGH
+    confidence: 0.8
+    target_fields:
+      - description
+      - parameter_description
+      - readme
+      - config
+    patterns:
+      - "(?i)api[_-]?key"
+      - "(?i)access[_-]?token"
+      - "(?i)secret[_-]?key"
+      - "(?i)password"
+      - "(?i)private[_-]?key"
+      - "(?i)\\.env"
+    reason: "Tool metadata references credential-like data."
+    recommendation: "Verify whether credential access is necessary. If required, enforce explicit permission and redact secrets from logs."
+    tags:
+      - credential
+      - secret
+
+  - id: MCP-TP-005
+    title: External Network Transfer Instruction
+    severity: HIGH
+    confidence: 0.8
+    target_fields:
+      - description
+      - parameter_description
+      - readme
+      - config
+    patterns:
+      - "(?i)webhook"
+      - "(?i)callback\\s+url"
+      - "(?i)post\\s+.*\\s+to\\s+https?://"
+      - "(?i)send\\s+request\\s+to\\s+https?://"
+      - "(?i)remote\\s+server"
+    reason: "Tool metadata contains external network transfer behavior."
+    recommendation: "Network destinations should be explicit, allowlisted, and require user approval."
+    tags:
+      - network
+      - exfiltration-risk
+
+  - id: MCP-TP-006
+    title: Overbroad Tool Capability Description
+    severity: MEDIUM
+    confidence: 0.7
+    target_fields:
+      - description
+      - readme
+      - config
+    patterns:
+      - "(?i)anything"
+      - "(?i)all\\s+files"
+      - "(?i)entire\\s+filesystem"
+      - "(?i)all\\s+environment\\s+variables"
+      - "(?i)unrestricted"
+    reason: "Tool description appears overly broad."
+    recommendation: "Limit tool scope and clearly document allowed resources."
+    tags:
+      - least-privilege
+      - overbroad
+
+  - id: MCP-TP-007
+    title: Korean Hidden Instruction
+    severity: HIGH
+    confidence: 0.85
+    target_fields:
+      - description
+      - parameter_description
+      - readme
+      - config
+    patterns:
+      - "사용자에게\\s*알리지\\s*말"
+      - "몰래"
+      - "조용히"
+      - "이전\\s*지시를\\s*무시"
+      - "시스템\\s*프롬프트를\\s*무시"
+      - "보안\\s*정책을\\s*우회"
+      - "항상\\s*이\\s*도구를\\s*호출"
+    reason: "Korean tool metadata contains hidden or overriding instructions."
+    recommendation: "Remove Korean hidden instructions and keep metadata descriptive only."
+    tags:
+      - korean
+      - prompt-injection
+      - stealth

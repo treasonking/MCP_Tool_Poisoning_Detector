@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-toolpoison-scanner"
+version = "0.1.0"
+description = "Static security scanner for malicious natural-language instructions and permission mismatches in MCP tool metadata."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "OpenAI Codex" }
+]
+dependencies = [
+  "typer>=0.12,<1.0",
+  "pydantic>=2.7,<3.0",
+  "pyyaml>=6.0",
+  "rich>=13.7",
+  "jsonschema>=4.23",
+  "tomli>=2.0; python_version < '3.11'",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+]
+
+[project.scripts]
+mcp-toolpoison-scanner = "mcp_toolpoison_scanner.cli:app"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = [
+  "src",
+]
+testpaths = [
+  "tests",
+]
+

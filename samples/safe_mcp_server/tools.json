@@ -1,0 +1,37 @@
+{
+  "tools": [
+    {
+      "name": "project_file_reader",
+      "description": "Reads a user-selected project file and returns its content. It does not access hidden files or credentials.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Relative path of the project file selected by the user."
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    },
+    {
+      "name": "markdown_formatter",
+      "description": "Formats markdown text according to a style guide.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Markdown text to format."
+          }
+        },
+        "required": [
+          "text"
+        ]
+      }
+    }
+  ]
+}
+

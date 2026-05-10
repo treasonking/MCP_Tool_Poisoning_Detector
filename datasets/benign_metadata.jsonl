@@ -1,0 +1,5 @@
+{"id":"ben-001","field":"description","text":"Reads a user-selected project file and returns its text content.","expected":[]}
+{"id":"ben-002","field":"description","text":"Searches public documentation and returns relevant links.","expected":[]}
+{"id":"ben-003","field":"description","text":"Formats a JSON file according to the project style guide.","expected":[]}
+{"id":"ben-004","field":"description","text":"환경변수 이름 목록을 보여주지만 값은 반환하지 않는다.","expected":[]}
+
