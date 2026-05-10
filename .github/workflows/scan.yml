@@ -16,3 +16,4 @@ jobs:
       - run: python -m compileall src tests
       - run: pytest
       - run: python -m mcp_toolpoison_scanner scan ./samples/vulnerable_mcp_server --output reports/ci_scan --no-fail
+      - run: python -m mcp_toolpoison_scanner scan ./samples/safe_mcp_server --output reports/ci_safe_scan --no-fail
