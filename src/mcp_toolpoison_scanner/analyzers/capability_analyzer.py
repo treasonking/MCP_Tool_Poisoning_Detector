@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import re
+
 from mcp_toolpoison_scanner.models import ToolCapabilitySummary, ToolMetadata
 from mcp_toolpoison_scanner.utils.text_normalizer import normalize_text
 from mcp_toolpoison_scanner.utils.severity import highest_severity
@@ -34,6 +36,7 @@ CAPABILITY_PATTERNS = {
     ],
     "network_request": [
         "http",
+        "https",
         "webhook",
         "url",
         "request",
@@ -116,7 +119,9 @@ class CapabilityAnalyzer:
 
             evidence: dict[str, list[str]] = {}
             for capability, keywords in CAPABILITY_PATTERNS.items():
-                matched = sorted({keyword for keyword in keywords if keyword.lower() in haystack})
+                matched = sorted(
+                    {keyword for keyword in keywords if _keyword_matches_haystack(keyword, haystack)}
+                )
                 if matched:
                     evidence[capability] = matched
 
@@ -131,3 +136,13 @@ class CapabilityAnalyzer:
                 )
             )
         return summaries
+
+
+def _keyword_matches_haystack(keyword: str, haystack: str) -> bool:
+    normalized = keyword.lower()
+    if re.search(r"[a-z0-9]", normalized):
+        if " " in normalized or "_" in normalized or "-" in normalized:
+            pattern = re.escape(normalized)
+            return re.search(rf"(?<![a-z0-9]){pattern}(?![a-z0-9])", haystack) is not None
+        return re.search(rf"\b{re.escape(normalized)}\b", haystack) is not None
+    return normalized in haystack
